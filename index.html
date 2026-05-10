@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kurkure Naughty Tomato</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#1d100e",
+                        "on-tertiary": "#3a3000",
+                        "outline": "#aa8986",
+                        "on-tertiary-container": "#4c3e00",
+                        "on-error": "#690005",
+                        "surface-container": "#2b1c1a",
+                        "primary-container": "#b22222",
+                        "surface-container-low": "#261816",
+                        "primary-fixed": "#ffdad6",
+                        "tertiary-fixed": "#ffe16d",
+                        "tertiary": "#e9c400",
+                        "secondary-container": "#ff5625",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "on-primary-container": "#ffc8c2",
+                        "on-secondary-fixed": "#3b0900",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#f8dcd9",
+                        "on-surface-variant": "#e2beba",
+                        "surface-variant": "#42312f",
+                        "on-background": "#f8dcd9",
+                        "on-primary-fixed": "#410003",
+                        "secondary-fixed": "#ffdbd1",
+                        "secondary-fixed-dim": "#ffb5a0",
+                        "primary": "#ffb4ac",
+                        "tertiary-container": "#c9a900",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#5a403e",
+                        "inverse-primary": "#b52424",
+                        "surface-dim": "#1d100e",
+                        "tertiary-fixed-dim": "#e9c400",
+                        "on-tertiary-fixed": "#221b00",
+                        "surface-container-high": "#362624",
+                        "error-container": "#93000a",
+                        "surface-bright": "#463533",
+                        "on-secondary-fixed-variant": "#872000",
+                        "on-tertiary-fixed-variant": "#544600",
+                        "background": "#1d100e",
+                        "surface-container-highest": "#42312f",
+                        "inverse-on-surface": "#3d2c2b",
+                        "on-secondary": "#601400",
+                        "secondary": "#ffb5a0",
+                        "on-primary-fixed-variant": "#92030f",
+                        "surface-container-lowest": "#180b09",
+                        "surface-tint": "#ffb4ac",
+                        "on-primary": "#690007",
+                        "on-secondary-container": "#541100",
+                        "inverse-surface": "#f8dcd9",
+                        "kurkure-green": "#008b46"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "display-xl": ["Montserrat"],
+                        "label-bold": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-xl": ["80px", {"lineHeight": "88px", "letterSpacing": "-0.04em", "fontWeight": "900"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "38px", "fontWeight": "800"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(29, 16, 14, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 180, 172, 0.1);
+        }
+        .bloom-primary {
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.4);
+        }
+        .bloom-primary:hover {
+            box-shadow: 0 0 50px rgba(255, 69, 0, 0.6);
+        }
+        .bloom-green {
+            box-shadow: 0 0 30px rgba(0, 139, 70, 0.4);
+        }
+        .bloom-green:hover {
+            box-shadow: 0 0 50px rgba(0, 139, 70, 0.6);
+        }
+        .spice-texture {
+            background-image: radial-gradient(circle at center, rgba(178, 34, 34, 0.1) 0%, transparent 70%);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #ffb4ac, #ffdbd1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-family: sans-serif;
+            font-size: 1.5rem;
+            z-index: 100;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+    <div class="loading" id="loadingText">Loading frames... 0%</div>
+    
+    <div id="animationContainer" style="height: 500vh; position: relative; z-index: 10;">
+        <canvas id="animationCanvas" style="position: sticky; top: 0; left: 0; width: 100vw; height: 100vh;"></canvas>
+    </div>
+
+    <!-- Remaining Sections -->
+    <div class="relative z-20 bg-background w-full">
+        <!-- Flavor Experience (Ingredients) -->
+        
+<section class="py-24 px-margin-mobile md:px-margin-desktop relative">
+<div class="max-w-container-max mx-auto max-w-4xl">
+<h2 class="text-headline-lg font-headline-lg text-primary mb-16 text-center italic">The Spice DNA</h2>
+<div class="flex flex-col gap-8">
+<!-- Card 1 -->
+<div class="glass-panel rounded-xl p-8 md:p-10 spice-texture relative overflow-hidden group hover:scale-[1.01] transition-transform duration-500 flex flex-col md:flex-row items-start md:items-center gap-8 border-l-4 border-l-primary/50 hover:border-l-primary">
+<div class="absolute top-0 right-0 p-6 opacity-20 group-hover:opacity-50 transition-opacity">
+<span class="material-symbols-outlined text-tertiary text-6xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="w-24 h-24 shrink-0 rounded-full bg-primary-container/30 flex items-center justify-center border-2 border-primary/20 group-hover:border-primary/50 transition-colors shadow-[0_0_20px_rgba(178,34,34,0.3)]">
+<img alt="Fresh red tomatoes bursting with juice" class="w-16 h-16 object-cover rounded-full" data-alt="Close up photography of fresh, vibrant red tomatoes glistening with water drops against a dark, moody cinematic background. The lighting is dramatic and highlights the juicy texture of the fruit. The overall aesthetic perfectly matches a high-end, edgy food commercial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP_5LL_ugeOFIXRe-DNPMs2FjG80JVLAEapRznY2VK_NO_bTtXPhgU4gxfE_TdfFIOegzGEEDwyT5XQZouidxaXNt73rD9zotfQ4CDIyDfbuozH1gjy6sd8HpOv3uCnC1RoLTHPIHCkzpCUtUi-4_kcxRE9uVL4r1Nd9vOlE4lxbCI43JWGc6FkVSKUSRqqcTxLm7PKb8PlpP2uGZFEtf9dNiMfdYnjQki4p-h0impdcuVsYCdBt1MlVSa4RthGi2yLhkRCriEUo4"/>
+</div>
+<div class="flex-1 z-10">
+<h3 class="text-headline-md font-headline-md text-tertiary mb-3 group-hover:text-primary transition-colors">Tangy Tomato</h3>
+<p class="text-body-lg font-body-lg text-on-surface-variant">The bold, naughty base that kicks things off. Bursting with a vibrant tanginess that instantly awakens your taste buds, it sets the stage for the mischievous flavor journey ahead.</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel rounded-xl p-8 md:p-10 spice-texture relative overflow-hidden group hover:scale-[1.01] transition-transform duration-500 flex flex-col md:flex-row items-start md:items-center gap-8 border-l-4 border-l-tertiary/50 hover:border-l-tertiary">
+<div class="absolute top-0 right-0 p-6 opacity-20 group-hover:opacity-50 transition-opacity">
+<span class="material-symbols-outlined text-tertiary text-6xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="w-24 h-24 shrink-0 rounded-full bg-primary-container/30 flex items-center justify-center border-2 border-tertiary/20 group-hover:border-tertiary/50 transition-colors shadow-[0_0_20px_rgba(233,196,0,0.2)]">
+<img alt="Spicy red chili peppers" class="w-16 h-16 object-cover rounded-full" data-alt="Macro shot of fiery red chili powder and dried chili flakes scattered on a dark slate surface. Intense, warm cinematic lighting casts deep shadows, emphasizing the heat and texture of the spices. High contrast, modern food photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW72hx8ia0nX-2sVQ3FJqfDs7ffNKUseh_FE3nzuNIrZElzr4buhPER_utNYr9l5sbXV4KzaVM8pdZkn1tVztNhNb7Yevyj9_GEVoZbUnuxiz7OolL1UH_G9TDBflBzjAGOsZez9XhflNOaYST7Mb8ljdz6IZrMmpEYhGcBCaQ84fX-NM7HtvypfJOsoJILW9Itn0IG4eaWbMbI8_USkVW3LMB1Vj-7XL2TWNAcNxyzJcm7iPQCUCO9jhh3mwXSrYCq7DOxPubnN4"/>
+</div>
+<div class="flex-1 z-10">
+<h3 class="text-headline-md font-headline-md text-tertiary mb-3 group-hover:text-tertiary-fixed transition-colors">Fiery Chili</h3>
+<p class="text-body-lg font-body-lg text-on-surface-variant">A sudden spike of heat to wake up your senses. Carefully calibrated to provide a thrilling kick without overpowering, creating a perfect balance with the sweet tang of the tomato.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel rounded-xl p-8 md:p-10 spice-texture relative overflow-hidden group hover:scale-[1.01] transition-transform duration-500 flex flex-col md:flex-row items-start md:items-center gap-8 border-l-4 border-l-tertiary-fixed/50 hover:border-l-tertiary-fixed">
+<div class="absolute top-0 right-0 p-6 opacity-20 group-hover:opacity-50 transition-opacity">
+<span class="material-symbols-outlined text-tertiary text-6xl" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+</div>
+<div class="w-24 h-24 shrink-0 rounded-full bg-primary-container/30 flex items-center justify-center border-2 border-tertiary-fixed/20 group-hover:border-tertiary-fixed/50 transition-colors shadow-[0_0_20px_rgba(255,225,109,0.2)]">
+<img alt="Golden corn kernels" class="w-16 h-16 object-cover rounded-full" data-alt="Close up of golden yellow corn kernels glowing under warm, directional studio light. The background is a deep, rich black, allowing the golden hues of the corn to pop with cinematic intensity. High definition, premium ingredient shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXuooy4fSQAG5zv-tplxx7XgRTRhvj1TY8pqb5UZGAvvU23YVgqNHcf7wHHSpWCLHGVFq6deJc3EUuMLx-V8W_j_rLv9fZx70Qpig0_jYjzXP0JOBS6Ta76JpE7r2JvEKZqlaBS13VMYD6CahBpoQddnD8z3-0_iFPWB24aQLqiNVtV3NtykWKf3o4QGPe30AWcJZm0-7VhjqjgwlDE5lKMQLft9JaHcQE4pQFyKaltvNEs5FC2w8jwdIuLKg5ON87Ne_SLqTdDyg"/>
+</div>
+<div class="flex-1 z-10">
+<h3 class="text-headline-md font-headline-md text-tertiary mb-3 group-hover:text-tertiary-fixed-dim transition-colors">Golden Corn</h3>
+<p class="text-body-lg font-body-lg text-on-surface-variant">The core foundation of that unmistakable crunch. Sourced for premium quality, it gives every bite that deeply satisfying, resonant snap that you can hear as well as feel.</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="glass-panel rounded-xl p-8 md:p-10 spice-texture relative overflow-hidden group hover:scale-[1.01] transition-transform duration-500 flex flex-col md:flex-row items-start md:items-center gap-8 border-l-4 border-l-kurkure-green/50 hover:border-l-kurkure-green">
+<div class="absolute top-0 right-0 p-6 opacity-20 group-hover:opacity-50 transition-opacity">
+<span class="material-symbols-outlined text-tertiary text-6xl" style="font-variation-settings: 'FILL' 1;">rice_bowl</span>
+</div>
+<div class="w-24 h-24 shrink-0 rounded-full bg-primary-container/30 flex items-center justify-center border-2 border-kurkure-green/20 group-hover:border-kurkure-green/50 transition-colors shadow-[0_0_20px_rgba(0,139,70,0.2)]">
+<img alt="White rice grains" class="w-16 h-16 object-cover rounded-full" data-alt="Macro photography of pristine white rice grains cascading against a dark, smoky red background. The grains catch the light creating a high-contrast, premium aesthetic. Dramatic depth of field focuses on a few perfectly formed grains." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPIwrgx4nrYNTZ0fep9O_ViVVTGweASjLaV75m-awQA7D7d-WXEyuAPG-wehR8-wWPhmykp05xOeS07HhhFI5Ru54VN9Gx8sqNoWBWqaD1qExerUO_e3rZEqOOZF6djFx_fjuRqr9S3qz6jRIT08dXSSooyEQfs9N-phcRKXg8vICxmYxDMX4ioYstTv6PIYmdJyMC4kQfuQQvZz0M8Chr6Z7eurfpFMnunF8aTOO5kp6Fvn-LAGWDcZESgfqAv6zhnBunSueBHDc"/>
+</div>
+<div class="flex-1 z-10">
+<h3 class="text-headline-md font-headline-md text-tertiary mb-3 group-hover:text-kurkure-green transition-colors">Crisp Rice</h3>
+<p class="text-body-lg font-body-lg text-on-surface-variant">Light, airy texture blended seamlessly with Dal for incredible depth. It lightens the density, ensuring that every piece is perfectly crispy and never heavy.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+        <!-- Footer -->
+        
+<footer class="bg-surface-container-lowest full-width bottom-0 bg-gradient-to-t from-surface-container-lowest to-surface flex flex-col md:flex-row justify-between items-center gap-gutter px-margin-mobile md:px-margin-desktop py-12 w-full">
+<div class="text-headline-md font-headline-md font-black text-primary italic">
+            KURKURE
+        </div>
+<div class="flex gap-6">
+<a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Privacy Policy</a>
+<a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Terms of Service</a>
+<a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Contact Us</a>
+<a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Careers</a>
+</div>
+<div class="text-body-md font-body-md text-secondary text-sm">
+            © 2024 Kurkure Naughty Tomato. Fuel the Mischief.
+        </div>
+</footer>
+
+    </div>
+
+    <script>
+        const canvas = document.getElementById('animationCanvas');
+        const context = canvas.getContext('2d');
+        const loadingText = document.getElementById('loadingText');
+        const animationContainer = document.getElementById('animationContainer');
+
+        const frameCount = 240;
+        const currentFrame = index => (
+            `ezgif-frame-${(index + 1).toString().padStart(3, '0')}.jpg`
+        );
+
+        const images = [];
+        let imagesLoaded = 0;
+
+        for (let i = 0; i < frameCount; i++) {
+            const img = new Image();
+            img.src = currentFrame(i);
+            img.onload = () => {
+                imagesLoaded++;
+                loadingText.innerText = `Loading frames... ${Math.round((imagesLoaded / frameCount) * 100)}%`;
+                
+                if (imagesLoaded === 1) {
+                    resizeCanvas();
+                }
+                if (imagesLoaded === frameCount) {
+                    loadingText.style.opacity = '0';
+                    setTimeout(() => loadingText.style.display = 'none', 500);
+                }
+            };
+            images.push(img);
+        }
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            renderFrame(getCurrentFrameIndex());
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        function renderFrame(index) {
+            if (images[index] && images[index].complete) {
+                const img = images[index];
+                const canvasRatio = canvas.width / canvas.height;
+                const imgRatio = img.width / img.height;
+                let drawWidth = canvas.width;
+                let drawHeight = canvas.height;
+                let offsetX = 0;
+                let offsetY = 0;
+
+                if (canvasRatio > imgRatio) {
+                    drawHeight = canvas.width / imgRatio;
+                    offsetY = (canvas.height - drawHeight) / 2;
+                } else {
+                    drawWidth = canvas.height * imgRatio;
+                    offsetX = (canvas.width - drawWidth) / 2;
+                }
+
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+            }
+        }
+
+        function getCurrentFrameIndex() {
+            const scrollTop = window.scrollY;
+            const maxScrollTop = animationContainer.scrollHeight - window.innerHeight;
+            // clamp fraction between 0 and 1 so animation stops at last frame
+            const scrollFraction = Math.max(0, Math.min(1, scrollTop / maxScrollTop));
+            return Math.min(
+                frameCount - 1,
+                Math.floor(scrollFraction * frameCount)
+            );
+        }
+
+        window.addEventListener('scroll', () => {
+            requestAnimationFrame(() => renderFrame(getCurrentFrameIndex()));
+        });
+    </script>
+</body>
+</html>
